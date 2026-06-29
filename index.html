@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Warren's Cakes – Bengaluru</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --cream:    #FDF6EC;
+    --biscuit:  #E8C99A;
+    --cocoa:    #3B1F0E;
+    --blush:    #C96B3A;
+    --frost:    #FAEAE0;
+    --mid:      #7A4828;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--cocoa);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.2rem 2.5rem;
+    background: rgba(253,246,236,0.88);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--biscuit);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: var(--cocoa);
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--mid);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--blush); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 72px;
+  }
+  .hero-text {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 5rem 3rem 5rem 5rem;
+  }
+  .eyebrow {
+    font-size: 0.75rem; font-weight: 500;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--blush); margin-bottom: 1.4rem;
+  }
+  .hero-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 5vw, 5.5rem);
+    font-weight: 900;
+    line-height: 1.02;
+    color: var(--cocoa);
+    margin-bottom: 1.6rem;
+  }
+  .hero-heading em {
+    font-style: italic;
+    color: var(--blush);
+  }
+  .hero-sub {
+    font-size: 1.05rem;
+    line-height: 1.75;
+    color: var(--mid);
+    max-width: 38ch;
+    margin-bottom: 2.8rem;
+  }
+  .btn {
+    display: inline-block;
+    padding: 0.9rem 2.2rem;
+    background: var(--blush);
+    color: #fff;
+    border-radius: 2px;
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: background 0.25s, transform 0.2s;
+  }
+  .btn:hover { background: var(--cocoa); transform: translateY(-2px); }
+  .btn-ghost {
+    background: transparent;
+    color: var(--blush);
+    border: 1.5px solid var(--blush);
+    margin-left: 1rem;
+  }
+  .btn-ghost:hover { background: var(--blush); color: #fff; }
+
+  .hero-visual {
+    background: var(--frost);
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  /* Decorative cake illustration via CSS + SVG */
+  .cake-stage {
+    position: relative;
+    width: 320px; height: 340px;
+  }
+  .cake-stage svg { width: 100%; height: 100%; }
+
+  /* ── SIGNATURE STRIP: frosting drip ── */
+  .drip-strip {
+    height: 60px;
+    background: var(--frost);
+    position: relative;
+    overflow: hidden;
+  }
+  .drip-strip svg { width: 100%; height: 100%; }
+
+  /* ── ABOUT ── */
+  .about {
+    background: var(--cocoa);
+    color: var(--cream);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
+  .about-left {
+    padding: 6rem 4rem 6rem 5rem;
+    border-right: 1px solid var(--mid);
+  }
+  .about-right {
+    padding: 6rem 5rem 6rem 4rem;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .section-label {
+    font-size: 0.72rem; font-weight: 500;
+    letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--biscuit); margin-bottom: 1.2rem;
+  }
+  .about-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3vw, 3rem);
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 1.5rem;
+  }
+  .about-heading em { font-style: italic; color: var(--biscuit); }
+  .about-body {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: rgba(253,246,236,0.75);
+  }
+  .stat-row { display: flex; gap: 3rem; margin-top: 3rem; }
+  .stat-item {}
+  .stat-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    font-weight: 900;
+    color: var(--blush);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.78rem; font-weight: 500;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--biscuit);
+    margin-top: 0.3rem;
+  }
+
+  /* ── MENU ── */
+  .menu { padding: 6rem 5rem; }
+  .section-header {
+    text-align: center;
+    margin-bottom: 3.5rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.5vw, 3.2rem);
+    font-weight: 900;
+    color: var(--cocoa);
+    margin-bottom: 0.5rem;
+  }
+  .section-title em { font-style: italic; color: var(--blush); }
+  .section-desc { color: var(--mid); font-size: 1rem; }
+
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1.5rem;
+  }
+  .menu-card {
+    background: var(--frost);
+    border: 1px solid var(--biscuit);
+    padding: 2rem 1.8rem;
+    border-radius: 2px;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .menu-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(59,31,14,0.1);
+  }
+  .menu-icon { font-size: 2.2rem; margin-bottom: 0.9rem; }
+  .menu-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--cocoa);
+    margin-bottom: 0.5rem;
+  }
+  .menu-desc { font-size: 0.88rem; line-height: 1.7; color: var(--mid); }
+  .menu-price {
+    margin-top: 1.2rem;
+    font-weight: 500;
+    color: var(--blush);
+    font-size: 0.9rem;
+    letter-spacing: 0.05em;
+  }
+
+  /* ── TESTIMONIALS ── */
+  .testimonials {
+    background: var(--biscuit);
+    padding: 5rem;
+    text-align: center;
+  }
+  .testimonials .section-title { color: var(--cocoa); }
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+  .review-card {
+    background: var(--cream);
+    padding: 2rem;
+    border-radius: 2px;
+    text-align: left;
+  }
+  .stars { color: var(--blush); font-size: 0.9rem; margin-bottom: 0.9rem; }
+  .review-text {
+    font-style: italic;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    line-height: 1.6;
+    color: var(--cocoa);
+    margin-bottom: 1rem;
+  }
+  .review-author {
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--mid);
+  }
+
+  /* ── ORDER / CONTACT ── */
+  .contact {
+    padding: 6rem 5rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: start;
+  }
+  .contact-left .section-label { color: var(--blush); }
+  .contact-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 2.5vw, 2.6rem);
+    font-weight: 900;
+    color: var(--cocoa);
+    line-height: 1.15;
+    margin-bottom: 1.2rem;
+  }
+  .contact-title em { font-style: italic; color: var(--blush); }
+  .contact-body { font-size: 0.95rem; line-height: 1.8; color: var(--mid); margin-bottom: 2rem; }
+  .info-list { list-style: none; display: flex; flex-direction: column; gap: 1rem; }
+  .info-list li { display: flex; gap: 1rem; align-items: flex-start; font-size: 0.95rem; color: var(--cocoa); }
+  .info-icon { font-size: 1.2rem; }
+
+  .order-form { display: flex; flex-direction: column; gap: 1.2rem; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .field { display: flex; flex-direction: column; gap: 0.4rem; }
+  label { font-size: 0.75rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mid); }
+  input, select, textarea {
+    border: 1.5px solid var(--biscuit);
+    background: var(--frost);
+    padding: 0.75rem 1rem;
+    border-radius: 2px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    color: var(--cocoa);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  input:focus, select:focus, textarea:focus { border-color: var(--blush); }
+  textarea { resize: vertical; min-height: 100px; }
+  .submit-btn {
+    padding: 1rem 2.5rem;
+    background: var(--blush);
+    color: #fff;
+    border: none;
+    border-radius: 2px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.25s;
+    align-self: flex-start;
+  }
+  .submit-btn:hover { background: var(--cocoa); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--cocoa);
+    color: rgba(253,246,236,0.6);
+    padding: 2.5rem 5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.82rem;
+  }
+  footer .footer-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--cream);
+    font-weight: 700;
+  }
+  footer a { color: var(--biscuit); text-decoration: none; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-text { padding: 3rem 1.5rem 2rem; }
+    .hero-visual { height: 300px; }
+    .about { grid-template-columns: 1fr; }
+    .about-left { border-right: none; border-bottom: 1px solid var(--mid); padding: 3rem 1.5rem; }
+    .about-right { padding: 3rem 1.5rem; }
+    .menu { padding: 3rem 1.5rem; }
+    .testimonials { padding: 3rem 1.5rem; }
+    .reviews-grid { grid-template-columns: 1fr; }
+    .contact { grid-template-columns: 1fr; padding: 3rem 1.5rem; gap: 3rem; }
+    .form-row { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 0.5rem; padding: 2rem 1.5rem; text-align: center; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Warren's Cakes</a>
+  <ul class="nav-links">
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#order">Order</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <p class="eyebrow">Handcrafted in Bengaluru</p>
+    <h1 class="hero-heading">Every slice<br>tells a <em>sweet</em><br>story.</h1>
+    <p class="hero-sub">Custom cakes, pastries, and bakes made with real butter, fresh ingredients, and a whole lot of love — right here in Kaval Bairasandra.</p>
+    <div>
+      <a href="#order" class="btn">Order a Cake</a>
+      <a href="#menu" class="btn btn-ghost">See Menu</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <!-- CSS cake illustration -->
+    <svg viewBox="0 0 320 340" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:280px;height:300px;">
+      <!-- Plate -->
+      <ellipse cx="160" cy="295" rx="120" ry="18" fill="#E8C99A" opacity="0.5"/>
+      <!-- Bottom tier -->
+      <rect x="60" y="220" width="200" height="70" rx="6" fill="#C96B3A"/>
+      <rect x="55" y="215" width="210" height="16" rx="4" fill="#E8C99A"/>
+      <!-- Middle tier -->
+      <rect x="85" y="155" width="150" height="68" rx="6" fill="#7A4828"/>
+      <rect x="80" y="150" width="160" height="14" rx="4" fill="#E8C99A"/>
+      <!-- Top tier -->
+      <rect x="108" y="100" width="104" height="58" rx="6" fill="#C96B3A"/>
+      <rect x="103" y="95" width="114" height="14" rx="4" fill="#E8C99A"/>
+      <!-- Frosting drips -->
+      <path d="M108 109 Q112 125 110 132" stroke="#FDF6EC" stroke-width="5" stroke-linecap="round"/>
+      <path d="M140 109 Q144 130 142 140" stroke="#FDF6EC" stroke-width="5" stroke-linecap="round"/>
+      <path d="M175 109 Q179 128 177 136" stroke="#FDF6EC" stroke-width="5" stroke-linecap="round"/>
+      <path d="M205 109 Q209 122 207 130" stroke="#FDF6EC" stroke-width="5" stroke-linecap="round"/>
+      <!-- Candles -->
+      <rect x="148" y="70" width="8" height="28" rx="2" fill="#E8C99A"/>
+      <rect x="163" y="65" width="8" height="33" rx="2" fill="#FAEAE0"/>
+      <rect x="178" y="72" width="8" height="26" rx="2" fill="#E8C99A"/>
+      <!-- Flames -->
+      <ellipse cx="152" cy="68" rx="4" ry="6" fill="#C96B3A" opacity="0.9"/>
+      <ellipse cx="167" cy="62" rx="4" ry="6" fill="#C96B3A" opacity="0.9"/>
+      <ellipse cx="182" cy="70" rx="4" ry="6" fill="#C96B3A" opacity="0.9"/>
+      <!-- Stars / sprinkles -->
+      <circle cx="90" cy="245" r="4" fill="#FAEAE0" opacity="0.6"/>
+      <circle cx="220" cy="235" r="3" fill="#FAEAE0" opacity="0.5"/>
+      <circle cx="108" cy="180" r="3" fill="#FDF6EC" opacity="0.5"/>
+      <circle cx="210" cy="175" r="4" fill="#FDF6EC" opacity="0.5"/>
+    </svg>
+  </div>
+</section>
+
+<!-- DRIP STRIP (signature element) -->
+<div class="drip-strip">
+  <svg viewBox="0 0 1440 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,0 L1440,0 L1440,20
+      Q1420,20 1415,40 Q1410,60 1400,60 Q1390,60 1385,40 Q1380,20 1360,20
+      Q1340,20 1335,45 Q1330,60 1318,60 Q1306,60 1300,40 Q1294,20 1280,20
+      Q1265,20 1260,50 Q1255,60 1244,60 Q1233,60 1228,42 Q1223,20 1205,20
+      Q1185,20 1180,48 Q1175,60 1162,60 Q1149,60 1144,38 Q1139,20 1120,20
+      Q1100,20 1096,46 Q1092,60 1078,60 Q1064,60 1060,40 Q1056,20 1040,20
+      Q1020,20 1016,44 Q1012,60 999,60 Q986,60 982,38 Q978,20 960,20
+      Q940,20 936,50 Q932,60 918,60 Q904,60 900,42 Q896,20 880,20
+      Q862,20 858,46 Q854,60 840,60 Q826,60 822,40 Q818,20 800,20
+      Q782,20 778,50 Q774,60 760,60 Q746,60 742,38 Q738,20 720,20
+      Q700,20 696,44 Q692,60 678,60 Q664,60 660,40 Q656,20 640,20
+      Q622,20 618,46 Q614,60 600,60 Q586,60 582,42 Q578,20 560,20
+      Q540,20 536,48 Q532,60 518,60 Q504,60 500,40 Q496,20 480,20
+      Q460,20 456,44 Q452,60 440,60 Q428,60 424,38 Q420,20 400,20
+      Q380,20 376,50 Q372,60 358,60 Q344,60 340,42 Q336,20 320,20
+      Q300,20 296,46 Q292,60 278,60 Q264,60 260,40 Q256,20 240,20
+      Q220,20 216,50 Q212,60 200,60 Q188,60 184,38 Q180,20 160,20
+      Q140,20 136,44 Q132,60 118,60 Q104,60 100,40 Q96,20 80,20
+      Q60,20 56,46 Q52,60 38,60 Q24,60 20,42 Q16,20 0,20 Z"
+    fill="#FAEAE0"/>
+  </svg>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-left">
+    <p class="section-label">Our Story</p>
+    <h2 class="about-heading">Baked with love,<br><em>served with pride.</em></h2>
+    <p class="about-body">Warren's Cakes started as a small passion project near the bus stand in Kaval Bairasandra. What began as weekend baking for neighbours and friends has grown into one of Bengaluru's most beloved local bakeries — still with the same heart, the same recipes, and the same commitment to never taking a shortcut with butter.</p>
+  </div>
+  <div class="about-right">
+    <p class="about-body">Every cake is made fresh to order. We don't believe in a display case of cakes sitting under fluorescent lights for three days. You order, we bake, you celebrate — that's the Warren's way.</p>
+    <div class="stat-row">
+      <div class="stat-item">
+        <div class="stat-number">500+</div>
+        <div class="stat-label">Cakes Delivered</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">4.9★</div>
+        <div class="stat-label">Google Rating</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">100%</div>
+        <div class="stat-label">Fresh, Daily</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu" id="menu">
+  <div class="section-header">
+    <p class="section-label" style="color:var(--blush)">What We Bake</p>
+    <h2 class="section-title">Our <em>Favourites</em></h2>
+    <p class="section-desc">From classic vanilla to rich dark chocolate — we have something for every occasion.</p>
+  </div>
+  <div class="menu-grid">
+    <div class="menu-card">
+      <div class="menu-icon">🎂</div>
+      <div class="menu-name">Custom Celebration Cake</div>
+      <div class="menu-desc">Made to your theme, flavour, and size. Perfect for birthdays, anniversaries, and everything in between.</div>
+      <div class="menu-price">Starting ₹699</div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-icon">🍫</div>
+      <div class="menu-name">Dark Chocolate Truffle</div>
+      <div class="menu-desc">Layers of moist chocolate sponge with rich ganache and cocoa dusting. An all-time bestseller.</div>
+      <div class="menu-price">Starting ₹499</div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-icon">🍓</div>
+      <div class="menu-name">Strawberry Fresh Cream</div>
+      <div class="menu-desc">Light vanilla sponge, whipped cream, and fresh seasonal strawberries. Refreshing and delicate.</div>
+      <div class="menu-price">Starting ₹549</div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-icon">🧁</div>
+      <div class="menu-name">Cupcake Box</div>
+      <div class="menu-desc">Six beautifully frosted cupcakes in assorted flavours. Ideal for small gatherings and gifting.</div>
+      <div class="menu-price">₹350 per box</div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-icon">🥮</div>
+      <div class="menu-name">Butterscotch Delight</div>
+      <div class="menu-desc">Caramel-infused cream with praline crunch on a buttery sponge. Sweet, nutty, and irresistible.</div>
+      <div class="menu-price">Starting ₹499</div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-icon">🍰</div>
+      <div class="menu-name">Red Velvet</div>
+      <div class="menu-desc">Classic red velvet with cream cheese frosting. Elegant, velvety, and always a crowd-pleaser.</div>
+      <div class="menu-price">Starting ₹579</div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <p class="section-label">What Customers Say</p>
+  <h2 class="section-title">Made <em>memorable</em></h2>
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"Ordered a custom cake for my daughter's birthday — it was more beautiful than I imagined and tasted incredible. Everyone was asking where it was from!"</p>
+      <div class="review-author">— Priya M., Bengaluru</div>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"The dark chocolate truffle is life-changing. Fresh, rich, and not overly sweet. Warren's is our go-to bakery for every celebration now."</p>
+      <div class="review-author">— Rahul K., Bengaluru</div>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"Convenient location near the bus stand and super responsive on WhatsApp. They delivered on time and the cake was perfect. Highly recommend!"</p>
+      <div class="review-author">— Sunita R., Bengaluru</div>
+    </div>
+  </div>
+</section>
+
+<!-- ORDER / CONTACT -->
+<section class="contact" id="order">
+  <div class="contact-left" id="contact">
+    <p class="section-label">Get in Touch</p>
+    <h2 class="contact-title">Ready to order your <em>dream cake?</em></h2>
+    <p class="contact-body">Reach out at least 2 days before your event so we can bake it fresh and get it to you on time.</p>
+    <ul class="info-list">
+      <li><span class="info-icon">📍</span> <span>Near Bus Stand, Munisvara Nagar, Kaval Bairasandra, Bengaluru – 560032</span></li>
+      <li><span class="info-icon">📞</span> <span>Call or WhatsApp us to place your order</span></li>
+      <li><span class="info-icon">🕐</span> <span>Open daily · 9 AM – 8 PM</span></li>
+      <li><span class="info-icon">🗺️</span> <a href="https://maps.app.goo.gl/y8FeYfEnJVHiHDW98" target="_blank" style="color:var(--blush)">Find us on Google Maps</a></li>
+    </ul>
+  </div>
+  <div>
+    <div class="order-form">
+      <p class="section-label" style="color:var(--blush)">Place an Enquiry</p>
+      <div class="form-row">
+        <div class="field">
+          <label for="name">Your Name</label>
+          <input type="text" id="name" placeholder="e.g. Priya Sharma">
+        </div>
+        <div class="field">
+          <label for="phone">Phone / WhatsApp</label>
+          <input type="tel" id="phone" placeholder="+91 98765 43210">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="field">
+          <label for="type">Cake Type</label>
+          <select id="type">
+            <option value="">Select a cake</option>
+            <option>Custom Celebration Cake</option>
+            <option>Dark Chocolate Truffle</option>
+            <option>Strawberry Fresh Cream</option>
+            <option>Butterscotch Delight</option>
+            <option>Red Velvet</option>
+            <option>Cupcake Box</option>
+            <option>Other / Not sure yet</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="date">Date Needed</label>
+          <input type="date" id="date">
+        </div>
+      </div>
+      <div class="field">
+        <label for="message">Any Special Requirements</label>
+        <textarea id="message" placeholder="Flavour, theme, message on the cake, size…"></textarea>
+      </div>
+      <button class="submit-btn" onclick="alert('Thanks for your enquiry! We\'ll reach out to you shortly on WhatsApp.')">Send Enquiry</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-brand">Warren's Cakes</span>
+  <span>Kaval Bairasandra, Bengaluru · Baked fresh daily</span>
+  <a href="https://maps.app.goo.gl/y8FeYfEnJVHiHDW98" target="_blank">Google Maps</a>
+</footer>
+
+</body>
+</html>
